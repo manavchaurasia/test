@@ -4,15 +4,50 @@ const surprise = document.getElementById('surprise');
 const yesBtn = document.querySelector('.yes-btn');
 const noBtn = document.querySelector('.no-btn');
 const taskMessage = document.getElementById('taskMessage');
+const popupOverlay = document.getElementById('popupOverlay');
+const popupPanel = document.querySelector('.popup-panel');
+const popupClose = document.getElementById('popupClose');
+const popupConfirm = document.getElementById('popupConfirm');
+const popupTitle = document.getElementById('popupTitle');
+const popupText = document.getElementById('popupText');
+const toast = document.getElementById('toast');
 let noButtonMoved = false;
 
-revealBtn.addEventListener('click', () => {
-  surprise.classList.toggle('hidden');
-  revealBtn.textContent = surprise.classList.contains('hidden')
-    ? 'Open a tiny surprise'
-    : 'You made my day';
+function openPopup(title, text, buttonText = 'Feel it') {
+  popupTitle.textContent = title;
+  popupText.textContent = text;
+  popupConfirm.textContent = buttonText;
+  popupOverlay.classList.remove('hidden');
+  popupOverlay.style.display = 'grid';
+  popupOverlay.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  popupConfirm.focus();
+}
 
-  createHearts();
+function closePopup() {
+  popupOverlay.classList.add('hidden');
+  popupOverlay.style.display = 'none';
+  popupOverlay.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.remove('hidden');
+  setTimeout(() => {
+    toast.classList.add('hidden');
+  }, 2000);
+}
+
+revealBtn.addEventListener('click', () => {
+  surprise.classList.remove('hidden');
+  openPopup(
+    'A quiet note for you',
+    surprise.querySelector('p').textContent,
+    'Close'
+  );
+  revealBtn.textContent = 'You made my day';
+  createHearts(24);
 });
 
 yesBtn.addEventListener('click', () => {
@@ -56,11 +91,35 @@ noBtn.addEventListener('click', () => {
   taskMessage.textContent = 'That’s alright — I’ll still keep the day gentle and kind.';
   noButtonMoved = true;
   moveNoButtonAway();
+  openPopup(
+    'A gentle pause',
+    'No pressure. The warmth of this day is still here, waiting softly.',
+    'Okay'
+  );
 });
 
 noBtn.addEventListener('mouseenter', () => {
   if (noButtonMoved) {
     moveNoButtonAway();
+  }
+});
+
+popupClose.addEventListener('click', closePopup);
+popupConfirm.addEventListener('click', () => {
+  closePopup();
+  showToast('Soft sparkles are still here.');
+});
+popupPanel.addEventListener('click', (event) => {
+  event.stopPropagation();
+});
+popupOverlay.addEventListener('click', (event) => {
+  if (!popupPanel.contains(event.target)) {
+    closePopup();
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !popupOverlay.classList.contains('hidden')) {
+    closePopup();
   }
 });
 

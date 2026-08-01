@@ -277,6 +277,155 @@ button:hover {
   display: none;
 }
 
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 5, 18, 0.88);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  z-index: 20;
+}
+
+.popup-panel {
+  position: relative;
+  width: min(100%, 460px);
+  padding: 2rem 1.75rem;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+  text-align: center;
+  overflow: hidden;
+  animation: popupIn 0.4s ease both;
+}
+
+.popup-overlay.hidden {
+  display: none;
+  pointer-events: none;
+}
+
+.popup-overlay:not(.hidden) {
+  display: grid;
+  pointer-events: auto;
+}
+
+.popup-panel {
+  pointer-events: auto;
+}
+
+.popup-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--soft);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.popup-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.popup-decoration span {
+  position: absolute;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  filter: blur(2px);
+  opacity: 0.85;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.popup-decoration span:nth-child(1) {
+  top: 28%;
+  left: 14%;
+  animation-delay: 0s;
+}
+
+.popup-decoration span:nth-child(2) {
+  top: 20%;
+  right: 18%;
+  animation-delay: 0.7s;
+}
+
+.popup-decoration span:nth-child(3) {
+  bottom: 24%;
+  left: 22%;
+  animation-delay: 1.2s;
+}
+
+.popup-decoration span:nth-child(4) {
+  bottom: 18%;
+  right: 24%;
+  animation-delay: 1.8s;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%) scale(0.98);
+  padding: 0.95rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+  z-index: 25;
+  animation: toastIn 0.28s ease both;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.55;
+  }
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
 .floating-heart {
   position: absolute;
   font-size: 1.4rem;

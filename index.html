@@ -70,6 +70,23 @@
       </section>
     </main>
 
+    <div id="popupOverlay" class="popup-overlay hidden" aria-hidden="true">
+      <div class="popup-panel" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <button id="popupClose" class="popup-close" type="button" aria-label="Close popup">×</button>
+        <div class="popup-decoration" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h2 id="popupTitle">A quiet little surprise</h2>
+        <p id="popupText">This note is wrapped in warm light and soft stillness, just for you.</p>
+        <button id="popupConfirm" type="button" class="choice-btn yes-btn">Feel it</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" aria-live="polite"></div>
+
     <script src="script.js"></script>
   </body>
 </html>
