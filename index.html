@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Girlfriend Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <main class="card">
+      <div class="badge">For my favorite girl</div>
+      <h1>Happy Girlfriend Day</h1>
+      <p class="intro">
+        A quiet little page for someone who makes ordinary days feel warm,
+        gentle, and beautifully alive.
+      </p>
+
+      <div class="quote">
+        “You bring calm to chaos and light to the simplest moments.”
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <h3>Soft moments</h3>
+          <p>Stillness, laughter, and the kind of comfort that feels like home.</p>
+        </article>
+        <article class="note-card">
+          <h3>Quiet strength</h3>
+          <p>The grace you carry and the warmth you leave behind.</p>
+        </article>
+        <article class="note-card">
+          <h3>My favorite smile</h3>
+          <p>The kind that makes everything feel lighter and more beautiful.</p>
+        </article>
+      </div>
+
+      <section class="task-card" aria-label="mini task">
+        <h2>A small choice</h2>
+        <p>Would you let this day feel a little softer because of you?</p>
+        <div class="choice-row">
+          <button class="choice-btn yes-btn" type="button">Yes</button>
+          <button class="choice-btn no-btn" type="button">No</button>
+        </div>
+        <p id="taskMessage" class="task-message">Choose gently.</p>
+      </section>
+
+      <div class="actions-row">
+        <button id="revealBtn">Open the note</button>
+        <button id="shareBtn" class="secondary-btn" type="button">Share this page</button>
+      </div>
+
+      <section id="surprise" class="surprise hidden" aria-live="polite">
+        <h2>And just so you know</h2>
+        <p>
+          You are deeply loved, sincerely appreciated, and truly cherished in the
+          quietest and brightest parts of my life.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
